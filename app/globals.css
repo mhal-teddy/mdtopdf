@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
   --background: #ffffff;
@@ -16,6 +17,45 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+  }
+}
+
+/* KaTeXの基本サイズ調整 */
+.katex {
+  /* proseの中で大きくなりすぎるのを防ぐため、基準を1emに固定 */
+  font-size: 1em !important; 
+}
+
+/* ディスプレイ数式（$$ ... $$）の調整 */
+.katex-display {
+  margin: 1.5em 0 !important;
+  width: 100%;
+  /* 画面上ではみ出した場合はスクロールさせる */
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* スクロールバーの見た目を微調整（任意） */
+  padding: 0.5em 0;
+}
+
+/* 印刷（PDF保存）時の専用設定 */
+@media print {
+  /* 印刷時はスクロールできないので、はみ出し対策を行う */
+  .katex-display {
+    overflow: visible !important;
+  }
+
+  .katex-display > .katex {
+    /* 横幅に合わせて自動的に縮小させる（モダンブラウザ対応） */
+    display: block !important;
+    max-width: 100%;
+    /* 数式が長い場合、はみ出さないように自動で小さくする */
+    contain: content;
+  }
+
+  /* 印刷時に全体的に少しだけ文字を小さくして、1ページに入る量を増やす */
+  .prose {
+    font-size: 9pt; /* 論文で一般的なサイズ */
+    max-width: none !important;
   }
 }
 
